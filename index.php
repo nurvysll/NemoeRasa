@@ -12,11 +12,7 @@ $terlaris = array_slice(array_filter($produk, fn($p) => $p['terlaris']), 0, 3, t
             <p>Minuman kopi, non-kopi, dan jajanan untuk pelajar, mahasiswa, dan pekerja. Dekat sekolah dan kampus, siap menemani jam belajar dan jam kerjamu.</p>
             <div class="tombol-baris">
                 <a class="tombol tombol-gelap" href="menu.php">Lihat Menu</a>
-                <a class="tombol tombol-garis" href="kontak.php">Lokasi Kami</a>
             </div>
-        </div>
-        <div class="hero-gambar">
-            <?= gambar('hero.jpg', 'Foto minuman utama', '#F0C16B', 'hero-ph') ?>
         </div>
     </div>
 </section>

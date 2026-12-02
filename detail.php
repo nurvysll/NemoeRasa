@@ -1,10 +1,8 @@
 <?php
 require_once __DIR__ . '/includes/functions.php';
 
-// Ambil produk dari parameter URL: detail.php?id=matcha
 $id = $_GET['id'] ?? '';
 if (!isset($produk[$id])) {
-    // Produk tidak ditemukan: kembali ke halaman Menu sebelum ada output apa pun
     header('Location: menu.php');
     exit;
 }
@@ -14,7 +12,6 @@ $labelKat   = $kategori[$p['kategori']]['label'] ?? $p['kategori'];
 $jumlah     = 1;
 $pesanAwal  = pesanPesanan($p['nama'], $jumlah);
 
-// Rekomendasi: utamakan kategori yang sama, lalu lengkapi dengan menu lain (maksimal 3)
 $lain = array_filter($produk, fn($x, $k) => $k !== $id && $x['kategori'] === $p['kategori'], ARRAY_FILTER_USE_BOTH);
 $sisa = array_filter($produk, fn($x, $k) => $k !== $id && $x['kategori'] !== $p['kategori'], ARRAY_FILTER_USE_BOTH);
 $rekomendasi = array_slice($lain + $sisa, 0, 3, true);
